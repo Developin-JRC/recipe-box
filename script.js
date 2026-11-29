@@ -3,7 +3,7 @@ const button = document.getElementById("get-btn");
 const statusText = document.getElementById("status");
 const recipeArea = document.getElementById("recipe");
 
-async function getRecipe() {
+async function loadRecipe() {
     const url = "https://dummyjson.com/recipes/" + input.value;
 
     recipeArea.textContent=""; //clears old recipe every time we call it
@@ -13,7 +13,7 @@ async function getRecipe() {
     console.log(recipe);
     
     const card = document.createElement("div");
-    card.className = "card p-3 mb-5 w-50";
+    card.className = "card p-3";
 
     const title = document.createElement("h2");
     title.className = "h4";
@@ -26,33 +26,29 @@ async function getRecipe() {
 
     const time = document.createElement("p");
      time.textContent = "Ready in " + recipe.prepTimeMinutes + " minutes";
-        card.appendChild(time);
-    
-        // const response = await fetch ("https://dummyjson.com/recipes/add", {
-        // method:  "POST", 
-        // headers: {"Content-Type": "application/json" }
-        // body: JSON.stringify({ name: "Juicy Remedies Special" })   
+    card.appendChild(time);
 
-        recipeArea.appendChild(card);
-
-        input.value = ""; //clear the box for the next number
+    recipeArea.appendChild(card);
+    input.value = ""; //clear the box for the next number
 }
 
-button.addEventListener("click", getRecipe);
+button.addEventListener("click", loadRecipe());
 
+//Get the 4 POST elements:
 const dishInput = document.getElementById("dish-name");
 const postButton = document.getElementById("post-btn");
-const postStatus = document.getElementById("pos-status");
+const postStatus = document.getElementById("post-status");
 const savedArea = document.getElementById("saved");
 
 //POST -Add a dish
 async function addDish() {
-    savedArea.textContent = "";
-    const response= await fetch ("https://dummyjson.com/recipes/add", {
+    
+    savedArea.textContent = ""; //Clear the old message
+    const response = await fetch ("https://dummyjson.com/recipes/add", {
     method: "POST",
     headers: {"Content-Type": "application/json" }, 
     body: JSON.stringify({ name: dishInput.value })
-    });
+    })
 
     const newDish = await response.json();
     console.log(newDish);
@@ -60,15 +56,15 @@ async function addDish() {
     const message = document.createElement("p");
     message.className = "alert alert-success";
     message.textContent = 'Added "' + newDish.name + '" as recipe #' + newDish.id + " (practice server: not really saved)";
-    savedArea.appendChild(message);
+    savedArea.appendChild(message); //puts it on the page
     
-    dishInput.value = ""; //clear the box for the nextDish;
+    dishInput.value = ""; //clear the box for the next dish
 }
-/*getBtn.addEventListener("click", getRecipe);
-        const img=document.createElement("img");
+postButton.addEventListener("click", addDish);
+  /*    
         img.src = recipe.image;
         img.alt=recipe.name;
         img.className="rounded-2";
         card.appendChild(img);
 
-message.className="alert alert-success"; */
+message.className="alert alert-success";*/
