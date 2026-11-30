@@ -36,7 +36,7 @@ async function loadRecipe() {
 }
     button.addEventListener("click", loadRecipe);
 
-/*
+
 //Get the 4 POST elements:
 const dishInput = document.getElementById("dish-name");
 const postButton = document.getElementById("post-btn");
@@ -51,7 +51,7 @@ async function addDish() {
     method: "POST",
     headers: {"Content-Type": "application/json" }, 
     body: JSON.stringify({ name: dishInput.value })
-    })
+    });
 
     const newDish = await response.json();
     console.log(newDish);
