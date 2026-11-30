@@ -6,12 +6,14 @@ const recipeArea = document.getElementById("recipe");
 async function loadRecipe() {
     const url = "https://dummyjson.com/recipes/" + input.value;
 
-    recipeArea.textContent=""; //clears old recipe every time we call it
+    recipeArea.textContent = ""; //clear the old recipe.
+    
+    //Loading..."; //Tell the user something is happening
 
     const response = await fetch(url);
     const recipe = await response.json();
     console.log(recipe);
-    
+
     const card = document.createElement("div");
     card.className = "card p-3";
 
@@ -25,15 +27,16 @@ async function loadRecipe() {
     card.appendChild(cuisine);
 
     const time = document.createElement("p");
-     time.textContent = "Ready in " + recipe.prepTimeMinutes + " minutes";
+    time.textContent = "Ready in " + recipe.prepTimeMinutes + " minutes";
     card.appendChild(time);
 
     recipeArea.appendChild(card);
+
     input.value = ""; //clear the box for the next number
 }
+    button.addEventListener("click", loadRecipe);
 
-button.addEventListener("click", loadRecipe());
-
+/*
 //Get the 4 POST elements:
 const dishInput = document.getElementById("dish-name");
 const postButton = document.getElementById("post-btn");
@@ -67,4 +70,5 @@ postButton.addEventListener("click", addDish);
         img.className="rounded-2";
         card.appendChild(img);
 
-message.className="alert alert-success";*/
+message.className="alert alert-success";
+*/
